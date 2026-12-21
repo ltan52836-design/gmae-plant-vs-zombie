@@ -1,0 +1,379 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background:
+        radial-gradient(circle at top, #264b35, #071b18 75%);
+    color: white;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.game-container {
+    max-width: 1250px;
+    margin: auto;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 25px;
+    background: linear-gradient(135deg, #123d32, #071d24);
+    border: 1px solid #438b59;
+    border-radius: 16px;
+    box-shadow: 0 8px 30px #0008;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: 900;
+    color: #b8ff68;
+    text-shadow: 0 0 15px #67ff68;
+}
+
+.logo span {
+    color: #ff6464;
+}
+
+.stats {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.stats div {
+    background: #153a32;
+    padding: 12px 18px;
+    border-radius: 10px;
+    border: 1px solid #4caa6b;
+    font-weight: bold;
+}
+
+.sun-counter {
+    color: #ffe45c;
+}
+
+.menu {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin: 20px 0;
+}
+
+.plant-cards {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.plant-card {
+    width: 105px;
+    min-height: 115px;
+    background: linear-gradient(145deg, #285c39, #102d25);
+    color: white;
+    border: 2px solid #548d51;
+    border-radius: 13px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    transition: .2s;
+}
+
+.plant-card:hover {
+    transform: translateY(-5px);
+    border-color: #eaff77;
+}
+
+.plant-card.selected {
+    border: 3px solid #ffe66b;
+    background: linear-gradient(145deg, #477d3d, #1d4930);
+    box-shadow: 0 0 15px #dfff54;
+}
+
+.plant-icon {
+    font-size: 35px;
+}
+
+.plant-card b {
+    font-size: 12px;
+}
+
+.plant-card small {
+    color: #ffe45c;
+    font-weight: bold;
+}
+
+.controls {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.controls button,
+#overlayBtn {
+    border: none;
+    border-radius: 9px;
+    padding: 13px 16px;
+    font-weight: bold;
+    cursor: pointer;
+    color: white;
+    background: linear-gradient(135deg, #269c56, #146b42);
+    transition: .2s;
+}
+
+.controls button:hover,
+#overlayBtn:hover {
+    transform: scale(1.05);
+    filter: brightness(1.2);
+}
+
+#pauseBtn {
+    background: linear-gradient(135deg, #e2a52a, #a76513);
+}
+
+#shovelBtn {
+    background: linear-gradient(135deg, #a94e4e, #6c2525);
+}
+
+.game-info {
+    display: flex;
+    justify-content: space-between;
+    margin: 12px 3px;
+    color: #c5ffb1;
+    font-weight: bold;
+    font-size: 13px;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+#board {
+    width: 100%;
+    height: 510px;
+    position: relative;
+    overflow: hidden;
+    border: 5px solid #a3c36a;
+    border-radius: 12px;
+    background:
+        linear-gradient(90deg, #0002 1px, transparent 1px),
+        linear-gradient(#0002 1px, transparent 1px),
+        repeating-linear-gradient(
+            0deg,
+            #77b94e 0px,
+            #77b94e 100px,
+            #8bc65c 100px,
+            #8bc65c 200px
+        );
+    background-size: 11.11% 20%;
+    box-shadow: 0 0 35px #5cff7655;
+}
+
+#grid {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    grid-template-columns: repeat(9, 1fr);
+    grid-template-rows: repeat(5, 1fr);
+    z-index: 1;
+}
+
+.cell {
+    border: 1px solid #ffffff20;
+    cursor: pointer;
+    transition: background .15s;
+}
+
+.cell:hover {
+    background: #ffffff35;
+}
+
+.house {
+    position: absolute;
+    z-index: 2;
+    left: 0;
+    bottom: 0;
+    width: 10%;
+    height: 20%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: clamp(30px, 5vw, 55px);
+    pointer-events: none;
+}
+
+#entities, #effects {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+#entities {
+    z-index: 4;
+}
+
+#effects {
+    z-index: 5;
+}
+
+.entity {
+    position: absolute;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transform: translate(-50%, -50%);
+    user-select: none;
+}
+
+.plant {
+    font-size: clamp(30px, 4vw, 48px);
+    width: 8%;
+    height: 16%;
+    filter: drop-shadow(0 5px 3px #0005);
+}
+
+.zombie {
+    font-size: clamp(35px, 4vw, 52px);
+    width: 8%;
+    height: 17%;
+    filter: drop-shadow(0 4px 4px #0008);
+}
+
+.bar {
+    position: absolute;
+    width: 55px;
+    height: 6px;
+    background: #4b2020;
+    border-radius: 10px;
+    top: -8px;
+    overflow: hidden;
+}
+
+.bar-inner {
+    height: 100%;
+    background: #55ff63;
+    width: 100%;
+}
+
+.bullet {
+    position: absolute;
+    font-size: 20px;
+    transform: translate(-50%, -50%);
+}
+
+.sun {
+    position: absolute;
+    font-size: 32px;
+    cursor: pointer;
+    pointer-events: auto;
+    animation: sunGlow 1s infinite alternate;
+    transform: translate(-50%, -50%);
+    z-index: 8;
+}
+
+@keyframes sunGlow {
+    from { filter: drop-shadow(0 0 4px gold); }
+    to { filter: drop-shadow(0 0 15px yellow); }
+}
+
+.overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 10;
+    background: #071b18d9;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.overlay.hidden {
+    display: none;
+}
+
+.overlay-box {
+    padding: 30px;
+    width: min(90%, 430px);
+    background: linear-gradient(145deg, #164d36, #09251e);
+    border: 2px solid #9bea64;
+    border-radius: 20px;
+    box-shadow: 0 0 40px #72ff6a55;
+}
+
+.overlay-icon {
+    font-size: 65px;
+    margin-bottom: 10px;
+}
+
+.overlay-box h1 {
+    font-size: 24px;
+    color: #d6ff72;
+    margin-bottom: 15px;
+}
+
+.overlay-box p {
+    color: #d5e9d2;
+    margin-bottom: 25px;
+    line-height: 1.5;
+}
+
+footer {
+    display: flex;
+    justify-content: space-between;
+    padding: 18px 5px;
+    color: #8acb9d;
+    font-size: 12px;
+    gap: 10px;
+}
+
+@media (max-width: 700px) {
+    body {
+        padding: 8px;
+    }
+
+    .logo {
+        font-size: 18px;
+    }
+
+    .topbar {
+        padding: 12px;
+    }
+
+    .stats div {
+        padding: 8px;
+        font-size: 12px;
+    }
+
+    #board {
+        height: 390px;
+    }
+
+    .plant-card {
+        width: 75px;
+        min-height: 95px;
+    }
+
+    .plant-icon {
+        font-size: 27px;
+    }
+
+    .plant-card b {
+        font-size: 10px;
+    }
+
+    .controls button {
+        padding: 10px;
+        font-size: 11px;
+    }
+}
