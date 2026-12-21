@@ -1,0 +1,87 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plants vs Zombies - Ultimate Edition</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="game-container">
+
+    <header class="topbar">
+        <div class="logo">🌻 PLANTS <span>VS</span> ZOMBIES</div>
+        <div class="stats">
+            <div class="sun-counter">☀️ <span id="sun">150</span></div>
+            <div class="wave-counter">WAVE <span id="wave">1</span></div>
+            <div class="score-counter">🏆 <span id="score">0</span></div>
+        </div>
+    </header>
+
+    <section class="menu">
+        <div class="plant-cards">
+            <button class="plant-card selected" data-type="sunflower">
+                <span class="plant-icon">🌻</span>
+                <b>Sunflower</b>
+                <small>☀️ 50</small>
+            </button>
+
+            <button class="plant-card" data-type="shooter">
+                <span class="plant-icon">🌱</span>
+                <b>Peashooter</b>
+                <small>☀️ 100</small>
+            </button>
+
+            <button class="plant-card" data-type="wall">
+                <span class="plant-icon">🥔</span>
+                <b>Wall-nut</b>
+                <small>☀️ 75</small>
+            </button>
+
+            <button class="plant-card" data-type="ice">
+                <span class="plant-icon">❄️</span>
+                <b>Ice Plant</b>
+                <small>☀️ 125</small>
+            </button>
+        </div>
+
+        <div class="controls">
+            <button id="startBtn">▶ BẮT ĐẦU</button>
+            <button id="pauseBtn">⏸ TẠM DỪNG</button>
+            <button id="shovelBtn">🪓 XÓA CÂY</button>
+        </div>
+    </section>
+
+    <div class="game-info">
+        <span>🧟 BẢO VỆ NGÔI NHÀ CỦA BẠN!</span>
+        <span id="status">Sẵn sàng chiến đấu</span>
+    </div>
+
+    <main id="board">
+        <div class="house">🏠</div>
+        <div id="grid"></div>
+        <div id="effects"></div>
+        <div id="entities"></div>
+
+        <div id="overlay" class="overlay">
+            <div class="overlay-box">
+                <div class="overlay-icon">🌻</div>
+                <h1 id="overlayTitle">PLANTS VS ZOMBIES</h1>
+                <p id="overlayText">Hãy trồng cây và bảo vệ ngôi nhà!</p>
+                <button id="overlayBtn">BẮT ĐẦU CHIẾN ĐẤU</button>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <span>🎮 ULTIMATE EDITION</span>
+        <span>Tiêu diệt zombie – Bảo vệ khu vườn</span>
+    </footer>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
